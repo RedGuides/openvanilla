@@ -97,7 +97,7 @@ jobs:
         run: |
           $branch = '${{ inputs.client_target }}' -replace '^beta-', ''
 
-          git -C src/eqlib fetch origin "refs/heads/$branch`:refs/remotes/origin/$branch"
+          git -C src/eqlib fetch origin "+refs/heads/$branch`:refs/remotes/origin/$branch"
           if ($LASTEXITCODE -ne 0) { exit 1 }
 
           git -C src/eqlib checkout --force "origin/$branch"
