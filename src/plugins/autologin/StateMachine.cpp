@@ -453,8 +453,10 @@ public:
 			return true;
 		}
 
-		// join server (both server and Info are already guaranteed to be non-null)
-		g_pLoginServerAPI->JoinServer((int)server->ID);
+		// Match the native server-select call, including its cached-server comparison.
+		const int serverID = static_cast<int>(server->ID);
+		const bool matchesJoinedServer = g_pLoginClient && g_pLoginClient->joinedServerID == serverID;
+		g_pLoginServerAPI->JoinServer(serverID, nullptr, 30, matchesJoinedServer);
 		return false;
 	}
 
