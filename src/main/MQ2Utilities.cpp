@@ -2691,6 +2691,27 @@ bool IsNamed(SPAWNINFO* pSpawn)
 			return false;
 		}
 
+		// ToV Kael has ordinary NPCs with capitalized names, such as
+		// Sergeant Voldeyen. Use its rare list instead of the name heuristic.
+		// https://tov.eqresource.com/namekaeldrakkel.php
+		if (pZoneInfo && !_stricmp(pZoneInfo->ShortName, "kaeltwo"))
+		{
+			static const char* const named[] = {
+				"Black Fang", "Direfang", "Drendar Blackblade", "Fjokar Frozenshard",
+				"Irrek Bloodfist", "Kallis Stormcaller", "Keldor Dek`Torek",
+				"Klraggek the Slayer", "Velden Dragonbane", "Vkjen Thunderslayer",
+			};
+
+			strcpy_s(szTemp, pSpawn->Name);
+			CleanupName(szTemp, sizeof(szTemp), false, false);
+			for (const char* name : named)
+			{
+				if (!_stricmp(szTemp, name))
+					return true;
+			}
+			return false;
+		}
+
 		strcpy_s(szTemp, pSpawn->Name);
 		char* Next_Token1 = nullptr;
 
